@@ -1,0 +1,44 @@
+# Sahayak Nepal shared workspace
+
+Run `start.cmd` on Windows with Node.js 24 or later installed. Keep the terminal open. The launcher opens the resident site. If port 8787 is busy, the server automatically uses the next available port and prints the correct URL. The standalone HTML file also contains the earlier offline demo.
+
+| Panel | Local address | Access |
+| --- | --- | --- |
+| Resident intake | http://127.0.0.1:8787/web | Public |
+| Simulated dial and SMS | http://127.0.0.1:8787/phone | Public |
+| Municipal response desk | http://127.0.0.1:8787/admin | municipal.admin or shift.admin |
+| Partner inbox | http://127.0.0.1:8787/partners | hill.ngo or valley.ingo |
+
+The first launch generates separate passwords in `private/initial-logins.txt`. Give each person only their own credentials. Keep the private directory out of public hosting and source control.
+
+## Try the complete handoff
+
+1. Submit a resident report with a contact number, or dial 7000 in the phone simulator. Save the private tracking link shown after submission.
+2. Open the admin panel and verify the report. The tracking page now offers location sharing. On the tracking page, use device location or the training location.
+3. Return to admin and run **Search nearby NGOs and INGOs**. The search panel shows the center, radius, query steps, and registered partners within range.
+4. Select one registered partner and send the verified case. In a private browser window, sign in to that partner's inbox to see the full report and send a progress update.
+5. Check the sender tracking page for the update. When the partner reports Assistance complete or Unable to help, review and close the case in admin.
+
+## Register a partner
+
+From this folder, run the following command with the organization's agreed name and office coordinates. It creates an account and adds its generated password to the private login file.
+
+```
+node server.cjs add-partner partner.username NGO "Organization name" 27.81 85.11
+```
+
+Use NGO or INGO as the type. Distance uses the organization's registered point. The two preloaded organizations are fictional training accounts.
+
+## Access from residents' phones
+
+The default server listens on this computer's loopback address. For a multi-device pilot, host this Node service behind HTTPS with a persistent, access-controlled volume for `SAHAYAK_DATA`. Set `COOKIE_SECURE=1` for HTTPS. Configure `HOST` and `PORT` for the hosting environment. Share the hosted /web and /phone addresses with residents. Device GPS requires permission. Google Maps links open the submitted coordinates. Phone calls and SMS delivery are simulated.
+
+The search trail uses the two registered simulation partners without external credentials. Set `GOOGLE_PLACES_API_KEY` to search live Google Places results near the incident. Set `OPENAI_API_KEY` to generate disaster-specific search terms with AI. Without those keys, the panel labels the fallback search clearly and uses registered partners and general disaster-relief terms. Live discoveries remain unregistered until the municipality creates a partner account. Partner delivery is in-app.
+
+## Hosted deployment
+
+The Dockerfile runs Node.js 24 and listens on `HOST=0.0.0.0` and `PORT=10000`. The host may override `PORT`. Use `/healthz` as the health-check path. Serve the site over HTTPS so browser geolocation and secure login cookies work. The resident, phone simulator, tracking, admin, and partner routes are `/web`, `/phone`, `/track`, `/admin`, and `/partners`.
+
+Mount a persistent, access-controlled volume at `SAHAYAK_DATA` for the SQLite database. If the host has only ephemeral storage, reports and accounts will be lost after a restart; use that configuration only for a disposable demo. Set the four `SAHAYAK_*_PASSWORD` variables before first boot so hosted account passwords can be distributed. Keep the data directory and env files out of source control.
+
+For Google integration, enable Places API (New) and Maps Embed API in a Google Cloud project. Set `GOOGLE_PLACES_API_KEY` on the server for nearby organization searches. Set a separate, HTTP-referrer-restricted `GOOGLE_MAPS_EMBED_KEY` for map previews on the public, admin, and partner pages. Google requires a billing account for Maps Embed API, although typical embed usage is free. Google Maps links remain available when the embed key is absent. Set `OPENAI_API_KEY` on the server for AI-generated search terms. All three keys are optional for the training simulation. Never place the Places or OpenAI keys in client-side code.

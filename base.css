@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
+header, main, footer { padding: 20px max(5vw, calc((100vw - 1120px)/2)); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
+button, a.action, select, input, textarea { font: inherit; border-radius: 7px; padding: 9px 13px; border: 1px solid #b6c4b9; }
+button, a.action { cursor: pointer; background: white; color: #17483d; }
+a.action { display: inline-block; text-decoration: none; }
+button.primary, nav button.active, a.action { background: #175b48; color: white; }
+h1 { font: clamp(32px,6vw,54px)/1.1 Georgia; margin: 22px 0; }
+h2 { font: 26px Georgia; margin: 4px 0 15px; }
+p { margin: 8px 0 16px; }
+section, article { background: #fffef9; border: 1px solid #d6dbce; border-radius: 12px; padding: 20px; margin: 12px 0; }
+article { margin: 10px 0; padding: 15px; }
+article.selected { border-left: 5px solid #267865; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tag { display: inline-block; padding: 2px 8px; background: #e0eadf; border-radius: 5px; font-size: 13px; }
+.high { background: #ffe0cc; }
+label { display: block; margin: 13px 0; }
+input, textarea, select { display: block; width: 100%; margin: 4px 0; background: white; }
+textarea { min-height: 64px; }
+small, footer { color: #546962; }
+footer { font-size: 13px; }
+.map { position: relative; height: 160px; overflow: hidden; border-radius: 8px; }
+.google-map { display: block; width: 100%; min-height: 260px; height: 300px; margin: 12px 0; border: 0; border-radius: 12px; }
+.point { position: absolute; background: white; border-radius: 4px; padding: 1px 5px; font-size: 12px; transform: translate(-50%,-50%); }
+button:focus-visible, a:focus-visible { outline: 3px solid #cb7431; outline-offset: 3px; }
+.keys { display: flex; gap: 8px; flex-wrap: wrap; }
+button:disabled { opacity: .6; cursor: wait; }
+@media(max-width:740px) { .grid { display: block; } header small { display: none; } }

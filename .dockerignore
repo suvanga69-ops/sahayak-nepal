@@ -1,0 +1,6 @@
+private
+*.sqlite
+*.sqlite-*
+initial-logins.txt
+*.env
+work

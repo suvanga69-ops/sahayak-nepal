@@ -1,0 +1,11 @@
+{
+  "name": "sahayak-nepal",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.cjs"
+  }
+}
