@@ -1,5 +1,7 @@
 # Sahayak Nepal shared workspace
 
+This is a hackathon simulation. The phone service, SMS link, municipality, and partner organizations do not dispatch real-world help. Use sample contact details when sharing the hosted demo.
+
 Run `start.cmd` on Windows with Node.js 24 or later installed. Keep the terminal open. The launcher opens the resident site. If port 8787 is busy, the server automatically uses the next available port and prints the correct URL. The standalone HTML file also contains the earlier offline demo.
 
 | Panel | Local address | Access |

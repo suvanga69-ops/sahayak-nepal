@@ -2,6 +2,7 @@
 body { margin: 0; font: 16px/1.5 system-ui, sans-serif; }
 header, main, footer { padding: 20px max(5vw, calc((100vw - 1120px)/2)); }
 header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.demo-banner { padding: 10px max(5vw, calc((100vw - 1120px)/2)); background: #fff0cf; color: #533c0d; border-block: 1px solid #e4c987; font-size: 14px; font-weight: 650; }
 nav { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
 button, a.action, select, input, textarea { font: inherit; border-radius: 7px; padding: 9px 13px; border: 1px solid #b6c4b9; }
 button, a.action { cursor: pointer; background: white; color: #17483d; }

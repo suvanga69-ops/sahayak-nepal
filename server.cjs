@@ -104,6 +104,8 @@ const server=http.createServer(async(req,res)=>{
         const shell=publicPaths.has(p)?shells.public:p==='/admin'?shells.admin:shells.partner;
         let html=fs.readFileSync(path.join(__dirname,shell),'utf8').replace('<link rel="stylesheet" href="field.css">','<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/field.css">');
         if(p==='/admin')html=html.replace('<header>','<link rel="stylesheet" href="/admin.css"><header>');
+        const demoNotice=publicPaths.has(p)?'Hackathon demo only · No emergency dispatch, live call, or SMS. Use sample contact details.':'Training dashboard · Cases and partner accounts are part of a hackathon simulation.';
+        html=html.replace('</header>','</header><div class="demo-banner" role="note">'+demoNotice+'</div>');
         const embedKey=process.env.GOOGLE_MAPS_EMBED_KEY;
         if(embedKey&&/^[A-Za-z0-9_-]+$/.test(embedKey))html=html.replace('<script src="network.js"></script>','<script>window.SAHAYAK_MAPS_EMBED_KEY='+JSON.stringify(embedKey)+'</script><script src="network.js"></script>');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html);
