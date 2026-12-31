@@ -375,7 +375,7 @@ function partnerInbox(items){
 function networkStart(){
   $('nav').onclick=null;
   const path=location.pathname;
-  const links=path==='/admin'?[['/admin','Response desk']]:path==='/partners'?[['/partners','Partner inbox']]:[['/web','Report online'],['/phone','Report by phone'],['/signin','Staff sign in']];
+  const links=path==='/admin'?[['/admin','Response desk']]:path==='/partners'?[['/partners','Partner inbox']]:[['/web','Report online'],['/phone','Report by phone']];
   $('nav').innerHTML=links.map(([url,label])=>'<a class="action" '+(path===url||(path==='/'&&url==='/web')?'aria-current="page" ':'')+'href="'+url+'">'+label+'</a>').join(' ');
   if(path==='/phone')phone();
   else if(path==='/track'){window.onhashchange=trackingPage;trackingPage()}
