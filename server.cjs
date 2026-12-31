@@ -98,7 +98,7 @@ async function discovery(r){
 const getCase=id=>JSON.parse(db.prepare('SELECT body FROM cases WHERE id=?').get(id)?.body||'null');
 const writeCase=r=>db.prepare('UPDATE cases SET body=? WHERE id=?').run(JSON.stringify(r),r.id);
 const coordsOK=v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&Math.abs(v[0])<=90&&Math.abs(v[1])<=180;
-const allowed=['base.css','public.css','admin.css','field.css','app.js','operations.js','network.js'];
+const allowed=['base.css','public.css','admin.css','field.css','app.js','operations.js','network.js','tracking.js','signin.js'];
 const publicPaths=new Set(['/','/web','/phone','/track']);
 const shells={public:'public.html',admin:'admin.html',partner:'partner.html'};
 const server=http.createServer(async(req,res)=>{

@@ -1,7 +1,7 @@
 FROM node:24-bookworm-slim
 WORKDIR /app
 COPY package.json ./
-COPY server.cjs app.js network.js operations.js index.html public.html admin.html partner.html signin.html ./
+COPY server.cjs app.js network.js tracking.js signin.js operations.js index.html public.html admin.html partner.html signin.html ./
 COPY base.css field.css public.css admin.css ./
 ENV HOST=0.0.0.0
 ENV PORT=10000

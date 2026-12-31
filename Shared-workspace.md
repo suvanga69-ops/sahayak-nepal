@@ -2,6 +2,16 @@
 
 This is a hackathon simulation. The phone service, SMS link, municipality, and partner organizations do not dispatch real-world help. Use sample contact details when sharing the hosted demo.
 
+## Code layout
+
+- `public.html` and `app.js` render the resident reporting and phone pages.
+- `signin.html` and `signin.js` handle staff sign-in. The public reporting navigation does not link to this page. Staff can open `/signin` directly and choose a municipal or partner workspace.
+- `network.js` handles shared browser requests and the municipal and partner dashboards.
+- `tracking.js` handles the private tracking page, the location permission request, manual pin entry, and resident updates.
+- `server.cjs` serves pages and API routes, validates reports, and stores cases.
+
+The reporting page creates a private tracking link when a resident submits a case. After municipal verification, that link offers device location sharing. The browser asks the resident for permission and sends coordinates to the server. A manual pin is available if device location cannot be shared.
+
 Run `start.cmd` on Windows with Node.js 24 or later installed. Keep the terminal open. The launcher opens the resident site. If port 8787 is busy, the server automatically uses the next available port and prints the correct URL. The standalone HTML file also contains the earlier offline demo.
 
 | Panel | Local address | Access |

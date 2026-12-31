@@ -6,17 +6,4 @@
 <form id="signin"><label>Workspace<select name="panel"><option value="admin">Municipal response</option><option value="partner">NGO / INGO partner</option></select></label>
 <label>Username<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <p id="error" role="alert"></p><button class="primary">Sign in securely</button></form></section></main>
-<script>
-const form=document.getElementById('signin'),error=document.getElementById('error');
-const requested=new URLSearchParams(location.search).get('role');
-if(requested==='partner'||requested==='admin')form.elements.panel.value=requested;
-form.onsubmit=async e=>{
- e.preventDefault();const button=form.querySelector('button');button.disabled=true;error.textContent='';
- try{
-  const data=Object.fromEntries(new FormData(form));
-  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-  const result=await r.json();if(!r.ok)throw Error(result.error||'Sign in failed');
-  location.href=result.role==='admin'?'/admin':'/partners';
- }catch(err){error.textContent=err.message||'Connection unavailable. Try again.';button.disabled=false}
-};
-</script></body></html>
+<script src="/signin.js"></script></body></html>
