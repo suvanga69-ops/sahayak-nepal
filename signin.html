@@ -1,9 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sahayak Nepal · Staff sign in</title><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/field.css"><link rel="stylesheet" href="/public.css"></head>
-<body><header><strong><b>✦</b> Sahayak Nepal <i>सहायक</i></strong><small>Response coordination</small></header>
-<main><nav><a class="action" href="/web">Report an incident</a><a class="action" href="/signin" aria-current="page">Staff sign in</a></nav>
-<section class="report-card" style="max-width:520px;margin:32px auto"><div class="public-kicker">Authorized staff</div><h1>Sign in</h1><p>Choose your workspace to continue.</p>
-<form id="signin"><label>Workspace<select name="panel"><option value="admin">Municipal response</option><option value="partner">NGO / INGO partner</option></select></label>
-<label>Username<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label>
-<p id="error" role="alert"></p><button class="primary">Sign in securely</button></form></section></main>
-<script src="/signin.js"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sahayak Nepal · Staff sign in</title>
+    <link rel="stylesheet" href="/base.css">
+    <link rel="stylesheet" href="/field.css">
+    <link rel="stylesheet" href="/public.css">
+  </head>
+  <body>
+    <header>
+      <strong>
+        <b>✦</b> Sahayak Nepal <i>सहायक</i>
+      </strong>
+      <small>Response coordination</small>
+    </header>
+    <main>
+      <nav>
+        <a class="action" href="/web">Report an incident</a>
+        <a class="action" href="/signin" aria-current="page">Staff sign in</a>
+      </nav>
+      <section class="report-card" style="max-width:520px;margin:32px auto">
+        <div class="public-kicker">Authorized staff</div>
+        <h1>Sign in</h1>
+        <p>Choose your workspace to continue.</p>
+        <form id="signin">
+          <label>Workspace<select name="panel">
+              <option value="admin">Municipal response</option>
+              <option value="partner">NGO / INGO partner</option>
+            </select>
+          </label>
+          <label>Username<input name="name" autocomplete="username" required>
+          </label>
+          <label>Password<input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <p id="error" role="alert">
+          </p>
+          <button class="primary">Sign in securely</button>
+        </form>
+      </section>
+    </main>
+    <script src="/signin.js"></script>
+  </body>
+</html>
