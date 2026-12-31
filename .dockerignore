@@ -3,4 +3,5 @@ private
 *.sqlite-*
 initial-logins.txt
 *.env
+.env*
 work

@@ -9,7 +9,7 @@ function addDialPad(form){
       const input=form.querySelector('input');
       if(digit==='Clear')input.value='';
       else if(digit==='⌫')input.value=input.value.slice(0,-1);
-      else input.value+=digit;
+      else if(input.value.length<4)input.value+=digit;
     };
     pad.append(key);
   }

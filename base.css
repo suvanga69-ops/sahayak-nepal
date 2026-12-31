@@ -28,4 +28,8 @@ footer { font-size: 13px; }
 button:focus-visible, a:focus-visible { outline: 3px solid #cb7431; outline-offset: 3px; }
 .keys { display: flex; gap: 8px; flex-wrap: wrap; }
 button:disabled { opacity: .6; cursor: wait; }
+input,select,textarea,button { min-width:0; max-width:100%; }
+article,section,button,small,h1,h2 { overflow-wrap:anywhere; }
+#feedback,[role=alert]:not(:empty) { color:#79350e; background:#ffedd8; border:1px solid #e1bd8b; border-radius:9px; padding:12px; }
+#feedback { position:sticky; top:8px; z-index:4; }
 @media(max-width:740px) { .grid { display: block; } header small { display: none; } }

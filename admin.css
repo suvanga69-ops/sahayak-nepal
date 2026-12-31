@@ -57,3 +57,16 @@ nav .action { border:0; background:#dcebe6; color:#1f5949; font-weight:650; bord
 input:focus,textarea:focus,select:focus { outline:3px solid #2d83601a; border-color:#458a71; }
 @media(max-width:900px) { .grid { display:block; } main { padding:16px; } .stats { grid-template-columns:repeat(2,1fr); } .grid>section { padding:19px; } }
 @media(max-width:480px) { .case-actions { grid-template-columns:1fr; } .stats button { padding:12px; } .hero { padding:22px; } }
+.inbox { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr)); align-items:start; gap:18px; margin-top:14px; }
+.inbox section { min-width:0; margin:0; border-radius:16px; }
+.inbox section h2 { margin:10px 0; }
+#case-list { max-height:75vh; overflow-y:auto; }
+#detail { scroll-margin-top:14px; }
+#detail h3,#workflow { margin-top:20px; }
+#workflow button,#workflow a { margin:5px 0; }
+#workflow ol { padding-left:20px; }
+#workflow li { margin-bottom:6px; }
+#workflow [aria-busy=true] { color:#20644c; background:#edf7ee; padding:12px; border-radius:8px; }
+.hero p { color:#e6f4ed; }
+@media(max-width:900px) { #case-list { max-height:42vh; } }
+@media(max-width:500px) { #app>section:has(#signin) { margin-top:18px; padding:18px; } main { padding:12px; } .hero h1 { font-size:29px; } .grid>section { padding:15px; } }

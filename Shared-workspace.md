@@ -18,10 +18,12 @@ The first launch generates separate passwords in `private/initial-logins.txt`. G
 1. Submit a resident report with a contact number, or dial 7000 in the phone simulator. Save the private tracking link shown after submission.
 2. Open the admin panel and verify the report. The tracking page now offers location sharing. On the tracking page, use device location or the training location.
 3. Return to admin and run **Search nearby NGOs and INGOs**. The search panel shows the center, radius, query steps, and registered partners within range.
-4. Select one registered partner and send the verified case. In a private browser window, sign in to that partner's inbox to see the full report and send a progress update.
+4. Select one registered partner and send the verified case. Sign in to that partner's inbox in another tab to see the full report and send a progress update. Admin and partner sessions are independent. Use separate browser profiles for two partners.
 5. Check the sender tracking page for the update. When the partner reports Assistance complete or Unable to help, review and close the case in admin.
 
 ## Register a partner
+
+Only a registered organization within 25 km can receive a case. After an organization reports that it is unable to help, the municipality can close the case or pass it to another eligible organization. Reassignment removes access from the previous partner.
 
 From this folder, run the following command with the organization's agreed name and office coordinates. It creates an account and adds its generated password to the private login file.
 
@@ -39,10 +41,18 @@ The search trail uses the two registered simulation partners without external cr
 
 ## Hosted deployment
 
+The local server also reads `.env.local` from this folder. It is excluded from Git and Docker. Keep server credentials there or in host environment variables.
+
+### Regression checks
+
+Run `npm test` on Node.js 24 or later to test the workflow against temporary SQLite databases and controlled API responses. With Microsoft Edge installed, run `npm ci` and `npm run test:browser` for mobile and desktop checks on a temporary local server. These checks use fictional reports. The separate `--live` option for the browser script targets the deployed demo, requires its private hosted login file, and creates two sample cases.
+
+### Runtime settings
+
 The Dockerfile runs Node.js 24 and listens on `HOST=0.0.0.0` and `PORT=10000`. The host may override `PORT`. Use `/healthz` as the health-check path. Serve the site over HTTPS so browser geolocation and secure login cookies work. The resident, phone simulator, tracking, admin, and partner routes are `/web`, `/phone`, `/track`, `/admin`, and `/partners`.
 
-Mount a persistent, access-controlled volume at `SAHAYAK_DATA` for the SQLite database. If the host has only ephemeral storage, reports and accounts will be lost after a restart; use that configuration only for a disposable demo. Set the four `SAHAYAK_*_PASSWORD` variables before first boot so hosted account passwords can be distributed. Keep the data directory and env files out of source control.
+Mount a persistent, access-controlled volume at `SAHAYAK_DATA` for the SQLite database. If the host has only ephemeral storage, a restart can erase reports and accounts. Use that configuration only for a disposable demo. Set the four `SAHAYAK_*_PASSWORD` variables before first boot so hosted account passwords can be distributed. Keep the data directory and env files out of source control.
 
-For Google integration, enable Places API (New) and Maps Embed API in a Google Cloud project. Set `GOOGLE_PLACES_API_KEY` on the server for nearby organization searches. Set a separate, HTTP-referrer-restricted `GOOGLE_MAPS_EMBED_KEY` for map previews on the public, admin, and partner pages. Google requires a billing account for Maps Embed API, although typical embed usage is free. Google Maps links remain available when the embed key is absent. Set `OPENAI_API_KEY` on the server for AI-generated search terms. All three keys are optional for the training simulation. Never place the Places or OpenAI keys in client-side code.
+For Google integration, enable Places API (New) and Maps Embed API in a Google Cloud project. Set `GOOGLE_PLACES_API_KEY` on the server for nearby organization searches. Set a separate, HTTP-referrer-restricted `GOOGLE_MAPS_EMBED_KEY` for map previews on the public, admin, and partner pages. Google requires a billing account for Maps Embed API, although typical embed usage is free. Google Maps links remain available when the embed key is absent. Set `OPENAI_API_KEY` on the server for AI-generated search terms. All three keys are optional for the training simulation. Keep production Places credentials and all OpenAI keys on the server.
 
 For a no-billing hackathon prototype, Google's Maps Demo Key supports Maps JavaScript API and Places API (New) with daily quotas. Set the same demo key as `GOOGLE_MAPS_JS_KEY` for the visible map and `GOOGLE_PLACES_API_KEY` for the server-side search. Maps Demo Key use is limited to testing and prototyping. Keep the full production setup above for a real service.

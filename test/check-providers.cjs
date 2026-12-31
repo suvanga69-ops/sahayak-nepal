@@ -1,0 +1,33 @@
+const {run}=require('./test-site.cjs'),assert=require('node:assert/strict');
+run(async({accounts,base})=>{
+  const request=async(route,body,cookie='')=>{
+    const res=await fetch(base+'/api/'+route,{method:body?'POST':'GET',body:body&&JSON.stringify(body),headers:{'Content-Type':'application/json',cookie}});
+    return {status:res.status,cookie:res.headers.get('set-cookie')?.split(';')[0],data:await res.json()};
+  };
+  const {cookie}=await request('login',{name:'municipal.admin',password:accounts['municipal.admin']});
+  const r=(await request('report',{source:'Web',hazard:1,note:'Rain',contact:'9800000000'})).data;
+  const admin=route=>request(route,{id:r.id},cookie);
+  await admin('verify');await request('location',{...r,coords:[27.81,85.11]});
+  const concurrent=admin('search');
+  await new Promise(resolve=>setTimeout(resolve,50));
+  await request('sender/update',{...r,note:'Follow-up during search'});
+  assert.equal((await admin('search')).status,409);
+  const {data:{search}}=await concurrent;
+  assert.ok(search.steps.some(s=>s.text.includes('Flood NGO')));
+  assert.equal(search.external.length,1);
+  assert.equal(search.external[0].name,'Nearby');
+  assert.equal((await request('track',{token:r.token})).data.updates[0].note,'Follow-up during search');
+  assert.equal((await request('assign',{id:r.id,partner:'Nearby'},cookie)).status,409);
+  console.log('PASS mocked AI, duplicate and incomplete results, distance filter, registered-only assignment, concurrent sender update and duplicate search');
+  const outage=(await admin('search')).data.search;
+  assert.match(outage.mode,/unavailable/);assert.equal(outage.registered.length,2);
+  const partial=(await admin('search')).data.search;
+  assert.match(partial.mode,/partial/);assert.equal(partial.external.length,1);
+  assert.ok(partial.steps.some(x=>x.text.includes('AI query generation unavailable')));
+  const race=admin('search');
+  await new Promise(resolve=>setTimeout(resolve,50));
+  await request('assign',{id:r.id,partner:'hill.ngo'},cookie);
+  assert.equal((await race).status,409);
+  assert.equal((await request('track',{token:r.token})).data.phase,'Sent to partner');
+  console.log('PASS API outage, malformed AI text, partial results, simultaneous assignment');
+},{args:['--require',require.resolve('./search-fixture.cjs')],env:{OPENAI_API_KEY:'mock-ai',GOOGLE_PLACES_API_KEY:'mock-places'}}).catch(e=>{console.error(e);process.exitCode=1});

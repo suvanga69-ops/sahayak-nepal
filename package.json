@@ -6,6 +6,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "start": "node server.cjs"
+    "start": "node server.cjs",
+    "test": "node --test test/check-transitions.cjs test/check-providers.cjs",
+    "test:browser": "node test/check-browser.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
   }
 }
