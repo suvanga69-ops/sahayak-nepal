@@ -106,8 +106,9 @@ const server=http.createServer(async(req,res)=>{
         if(p==='/admin')html=html.replace('<header>','<link rel="stylesheet" href="/admin.css"><header>');
         const demoNotice=publicPaths.has(p)?'Hackathon demo only · No emergency dispatch, live call, or SMS. Use sample contact details.':'Training dashboard · Cases and partner accounts are part of a hackathon simulation.';
         html=html.replace('</header>','</header><div class="demo-banner" role="note">'+demoNotice+'</div>');
-        const embedKey=process.env.GOOGLE_MAPS_EMBED_KEY;
-        if(embedKey&&/^[A-Za-z0-9_-]+$/.test(embedKey))html=html.replace('<script src="network.js"></script>','<script>window.SAHAYAK_MAPS_EMBED_KEY='+JSON.stringify(embedKey)+'</script><script src="network.js"></script>');
+        const embedKey=process.env.GOOGLE_MAPS_EMBED_KEY,jsKey=process.env.GOOGLE_MAPS_JS_KEY;
+        const mapConfig=[['SAHAYAK_MAPS_EMBED_KEY',embedKey],['SAHAYAK_MAPS_JS_KEY',jsKey]].filter(([,key])=>key&&/^[A-Za-z0-9_-]+$/.test(key)).map(([name,key])=>'window.'+name+'='+JSON.stringify(key)+';').join('');
+        if(mapConfig)html=html.replace('<script src="network.js"></script>','<script>'+mapConfig+'</script><script src="network.js"></script>');
         res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return res.end(html);
       }
       if(!allowed.includes(p.slice(1)))return send(404,{error:'Page unavailable'});

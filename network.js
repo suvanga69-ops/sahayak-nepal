@@ -11,7 +11,31 @@ function feedback(text){
 }
 function pin(coords){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(coords.join(','))}
 function mapLink(coords){return '<a class="action" target="_blank" rel="noopener noreferrer" href="'+pin(coords)+'">Open pin in Google Maps ↗</a>'}
+let mapsJsLoading=false;
+function renderMapsJs(){
+  if(!window.google?.maps?.Map)return;
+  document.querySelectorAll('[data-google-map]:not([data-ready])').forEach(el=>{
+    el.dataset.ready='true';
+    const center={lat:+el.dataset.lat,lng:+el.dataset.lon};
+    const map=new google.maps.Map(el,{center,zoom:14});
+    new google.maps.Circle({map,center,radius:100,strokeColor:'#c15d39',strokeWeight:3,fillColor:'#c15d39',fillOpacity:0.3});
+  });
+}
+function loadMapsJs(){
+  if(mapsJsLoading)return;
+  mapsJsLoading=true;
+  window.sahayakGoogleMapsReady=renderMapsJs;
+  const script=document.createElement('script');
+  script.async=true;
+  script.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(window.SAHAYAK_MAPS_JS_KEY)+'&loading=async&callback=sahayakGoogleMapsReady';
+  document.head.append(script);
+}
 function mapPreview(coords){
+  if(window.SAHAYAK_MAPS_JS_KEY){
+    loadMapsJs();
+    setTimeout(renderMapsJs,0);
+    return '<div class="google-map" data-google-map data-lat="'+coords[0]+'" data-lon="'+coords[1]+'" role="img" aria-label="Google Map centered on the shared location">Loading map preview…</div>';
+  }
   const key=window.SAHAYAK_MAPS_EMBED_KEY;
   if(!key)return '';
   const url='https://www.google.com/maps/embed/v1/view?key='+encodeURIComponent(key)+'&center='+encodeURIComponent(coords.join(','))+'&zoom=14';
