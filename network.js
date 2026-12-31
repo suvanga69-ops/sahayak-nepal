@@ -213,19 +213,7 @@ async function trackingPage(){
   await sync();
 }
 function login(){
-  snapshot='';reports=[];selected=undefined;searchText='';queueFilter='All reports';
-  $('signout')?.remove();
-  app.innerHTML='<section><h1>'+(panel==='admin'?'Municipal admin':'Partner inbox')+'</h1><form id="signin"><label>Username<input name="name" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form></section>';
-  $('signin').onsubmit=async e=>{
-    e.preventDefault();
-    const button=e.target.querySelector('button');
-    button.disabled=true;
-    try{
-      await api('login',{...Object.fromEntries(new FormData(e.target)),panel});
-      feedback('');await refresh(true);
-    }catch(err){feedback(err.message)}
-    finally{button.disabled=false}
-  };
+  location.replace('/signin?role='+panel);
 }
 let refreshId=0;
 async function refresh(force=false){
@@ -387,7 +375,7 @@ function partnerInbox(items){
 function networkStart(){
   $('nav').onclick=null;
   const path=location.pathname;
-  const links=path==='/admin'?[['/admin','Response desk']]:path==='/partners'?[['/partners','Partner inbox']]:[['/web','Report online'],['/phone','Report by phone']];
+  const links=path==='/admin'?[['/admin','Response desk']]:path==='/partners'?[['/partners','Partner inbox']]:[['/web','Report online'],['/phone','Report by phone'],['/signin','Staff sign in']];
   $('nav').innerHTML=links.map(([url,label])=>'<a class="action" '+(path===url||(path==='/'&&url==='/web')?'aria-current="page" ':'')+'href="'+url+'">'+label+'</a>').join(' ');
   if(path==='/phone')phone();
   else if(path==='/track'){window.onhashchange=trackingPage;trackingPage()}

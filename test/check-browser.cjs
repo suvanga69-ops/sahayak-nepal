@@ -17,9 +17,9 @@ run(async({base,browser,accounts,live})=>{
   const snap=async(p,key)=>{if(!live&&process.env.QA_SCREENSHOTS)await p.screenshot({path:require('node:path').join(process.env.QA_SCREENSHOTS,key+'.png')})};
   const fit=async p=>{const width=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert.ok(width<=1,'overflow '+width)};
   const signIn=async(p,path,name)=>{
-    await p.goto(base+path,{timeout:90000});await visible(p,'#signin');
+    await p.goto(base+'/signin?role='+(path==='/admin'?'admin':'partner'),{timeout:90000});await visible(p,'#signin');
     await p.fill('input[name=name]',name);await p.fill('input[name=password]',accounts[name]);
-    await p.click('#signin button');await visible(p,'#signout');
+    await p.click('#signin button');await visible(p,'#signout');assert.equal(new URL(p.url()).pathname,path);
   };
   await resident.goto(base+'/web',{timeout:90000});
   assert.equal(await resident.locator('a[href="/admin"]').count(),0);

@@ -111,8 +111,9 @@ const server=http.createServer(async(req,res)=>{
     if(!['GET','HEAD','POST'].includes(req.method))return send(405,{error:'Method not allowed'});
     if(!p.startsWith('/api/')){
       if(req.method==='POST')return send(405,{error:'Method not allowed'});
-      if(url.pathname!==p&&['/web','/phone','/track','/admin','/partners'].includes(p)){res.writeHead(308,{Location:p});return res.end()}
+      if(url.pathname!==p&&['/web','/phone','/track','/admin','/partners','/signin'].includes(p)){res.writeHead(308,{Location:p});return res.end()}
       if(p==='/healthz'){res.writeHead(200,{'Content-Type':'text/plain'});return res.end('ok')}
+      if(p==='/signin'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});return res.end(fs.readFileSync(path.join(__dirname,'signin.html')))}
       if(['/','/web','/phone','/track','/admin','/partners'].includes(p)){
         const shell=publicPaths.has(p)?shells.public:p==='/admin'?shells.admin:shells.partner;
         let html=fs.readFileSync(path.join(__dirname,shell),'utf8').replace('<link rel="stylesheet" href="field.css">','<link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/field.css">');
